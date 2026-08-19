@@ -1,20 +1,28 @@
 {
   "name": "phd-research-agent",
   "displayName": "PhD Research Agent",
-  "description": "A VS Code extension scaffold for an AI research agent that provides a webview and attempts to invoke GitHub Copilot when available.",
+  "description": "A VS Code PhD research agent powered by GitHub Copilot.",
   "version": "0.1.0",
   "engines": {
-    "vscode": "^1.60.0"
+    "vscode": "^1.93.0"
   },
   "categories": ["Other"],
   "activationEvents": [
-    "onCommand:phdResearchAgent.start"
+    "onCommand:phdResearchAgent.start",
+    "onChatParticipant:phdResearchAgent.participant"
   ],
   "contributes": {
     "commands": [
       {
         "command": "phdResearchAgent.start",
         "title": "PhD Research Agent: Start"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "phdResearchAgent.participant",
+        "name": "phd",
+        "description": "Ask the PhD Research Agent using GitHub Copilot."
       }
     ],
     "configuration": {
