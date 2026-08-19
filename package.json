@@ -22,20 +22,19 @@
       {
         "id": "phdResearchAgent.participant",
         "name": "phd",
-        "description": "Ask the PhD Research Agent using GitHub Copilot."
+        "description": "Ask the PhD Research Agent using GitHub Copilot.",
+        "commands": [
+          {
+            "name": "remember",
+            "description": "Save a fact to persistent memory, carried into future sessions."
+          },
+          {
+            "name": "forget",
+            "description": "Clear all saved memory."
+          }
+        ]
       }
-    ],
-    "configuration": {
-      "type": "object",
-      "title": "PhD Research Agent",
-      "properties": {
-        "phdResearchAgent.openaiApiKey": {
-          "type": "string",
-          "default": "",
-          "description": "Optional: OpenAI API key for webview-based AI features."
-        }
-      }
-    }
+    ]
   },
 
   "main": "./out/extension.js",
