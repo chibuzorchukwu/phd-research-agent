@@ -40,15 +40,28 @@ export function activate(context: vscode.ExtensionContext) {
   const participant = vscode.chat.createChatParticipant(
     'phdResearchAgent.participant',
     async (request, chatContext, response, token) => {
+      const copilotModels = await vscode.lm.selectChatModels({ vendor: 'copilot' });
+      const claudeModel = copilotModels.find(m =>
+        m.family.toLowerCase().includes('claude') || m.id.toLowerCase().includes('claude')
+      );
+
+      if (!claudeModel) {
+        response.markdown(
+          '_No Claude model is available from GitHub Copilot Chat right now, falling back to the model selected in the chat picker._\n\n'
+        );
+      }
+
+      const model = claudeModel ?? request.model;
+
       try {
-        const modelResponse = await request.model.sendRequest([
+        const modelResponse = await model.sendRequest([
           vscode.LanguageModelChatMessage.User(request.prompt)
         ], {}, token);
         for await (const chunk of modelResponse.text) {
           response.markdown(chunk);
         }
       } catch (error) {
-        response.markdown(`I could not contact GitHub Copilot: ${String(error)}`);
+        response.markdown(`I could not contact ${model.name}: ${String(error)}`);
       }
     }
   );
