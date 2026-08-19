@@ -1,0 +1,51 @@
+{
+  "name": "phd-research-agent",
+  "displayName": "PhD Research Agent",
+  "description": "A VS Code extension scaffold for an AI research agent that provides a webview and attempts to invoke GitHub Copilot when available.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:phdResearchAgent.start"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "phdResearchAgent.start",
+        "title": "PhD Research Agent: Start"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "PhD Research Agent",
+      "properties": {
+        "phdResearchAgent.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional: OpenAI API key for webview-based AI features."
+        }
+      }
+    }
+  },
+
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": ["ai","copilot","agent","vscode"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.60.0",
+    "typescript": "^4.8.0"
+  }
+}
